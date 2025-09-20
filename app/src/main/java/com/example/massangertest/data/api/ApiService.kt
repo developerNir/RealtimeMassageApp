@@ -1,8 +1,10 @@
 package com.example.massangertest.data.api
 
 
+import com.example.massangertest.data.model.contract.AllContractUser
+import com.example.massangertest.data.model.user.LoginRequest
+import com.example.massangertest.data.model.user.MessageResponse
 import com.example.massangertest.data.model.user.SignupRequest
-import com.example.massangertest.data.model.user.User
 import com.example.massangertest.data.model.user.UserResponse
 import retrofit2.Call
 import retrofit2.Response
@@ -19,10 +21,17 @@ interface ApiService {
         @Body request: SignupRequest
     ): Response<UserResponse>
 
+    @POST("auth/login")
+    suspend fun login(
+        @Body request: LoginRequest
+    ): Response<UserResponse>
+
+    @POST("auth/logout")
+    suspend fun logout(): Response<MessageResponse>
 
     // GET all contacts (requires JWT cookie/session)
     @GET("contacts")
-    fun getAllContacts(): Call<List<UserResponse>>
+    suspend fun getAllContacts(): Response<List<AllContractUser>>
 
 //    @POST("login")
 //    suspend fun login(@Body login: LoginRequest): Response<AuthResponse>
