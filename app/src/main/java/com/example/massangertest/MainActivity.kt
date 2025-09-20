@@ -36,7 +36,7 @@ class MainActivity : AppCompatActivity() {
         val repo = AuthRepository()
         viewModel = ViewModelProvider(this, object : ViewModelProvider.Factory {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return AuthViewModel(repo) as T
+                return AuthViewModel(repo, this@MainActivity) as T
             }
         })[AuthViewModel::class.java]
 
