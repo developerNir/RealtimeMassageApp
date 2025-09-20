@@ -1,8 +1,10 @@
 package com.example.massangertest
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -11,6 +13,9 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.example.massangertest.data.repository.AuthRepository
+import com.example.massangertest.ui.auth.HomeActivity
+import com.example.massangertest.ui.auth.LoginActivity
+import com.example.massangertest.utils.helper.SessionManager
 import com.example.massangertest.viewmodel.AuthViewModel
 
 class MainActivity : AppCompatActivity() {
@@ -44,6 +49,7 @@ class MainActivity : AppCompatActivity() {
         val emailEt = findViewById<EditText>(R.id.etEmail)
         val passwordEt = findViewById<EditText>(R.id.etPassword)
         val signupBtn = findViewById<Button>(R.id.btnSignup)
+        val loginPageBtn = findViewById<TextView>(R.id.loginPageBtn)
 
         signupBtn.setOnClickListener {
             val name = fullNameEt.text.toString()
@@ -53,15 +59,68 @@ class MainActivity : AppCompatActivity() {
             viewModel.signup(name, email, pass)
         }
 
+
+
+
+
+
+//        login page ==================================================
+        loginPageBtn.setOnClickListener {
+            val myIntent = Intent(this@MainActivity, LoginActivity::class.java)
+            startActivity(myIntent)
+        }
+
+
+
+
         viewModel.signupResult.observe(this) { result ->
             result.onSuccess {
                 Toast.makeText(this, "Signup successful: ${it.fullName}", Toast.LENGTH_SHORT).show()
                 // Navigate to login or home
+                startActivity(Intent(this, HomeActivity::class.java))
+                finish()
             }.onFailure {
                 Toast.makeText(this, "Error: ${it.message}", Toast.LENGTH_SHORT).show()
             }
         }
 
+
+
+
+// cookies if exist then go to the massage activity ===============================================================
+        val session = SessionManager(this)
+
+        when {
+            session.isFirstTime() -> {
+                // First launch → onboarding
+//                startActivity(Intent(this, OnboardingActivity::class.java))
+                session.setFirstTime(false) // mark as visited
+            }
+            session.isLoggedIn() -> {
+                // Already logged in → main
+                startActivity(Intent(this, HomeActivity::class.java))
+                finish()
+            }
+            else -> {
+                // Not logged in → login
+                startActivity(Intent(this, LoginActivity::class.java))
+                finish()
+            }
+        }
+
+
+
+
+//        if (session.isLoggedIn()) {
+//            // Cookies exist → go to MainActivity
+//            startActivity(Intent(this, HomeActivity::class.java))
+//            finish()
+//        }else{
+//            startActivity(Intent(this, LoginActivity::class.java))
+//            finish()
+//        }
+
+     // Kill Splash so user can’t go back here
 
 
 
