@@ -5,7 +5,9 @@ import com.example.massangertest.data.api.RetrofitClient
 import com.example.massangertest.data.model.user.LoginRequest
 import com.example.massangertest.data.model.user.MessageResponse
 import com.example.massangertest.data.model.user.SignupRequest
+import com.example.massangertest.data.model.user.UpdateProfileRequest
 import com.example.massangertest.data.model.user.UserResponse
+import retrofit2.Call
 import retrofit2.Response
 
 class AuthRepository {
@@ -20,4 +22,12 @@ class AuthRepository {
     suspend fun logout(context: Context): Response<MessageResponse> {
         return RetrofitClient.getApi(context).logout()
     }
+
+
+    suspend fun updateProfile(jwtToken: String, request: UpdateProfileRequest, context: Context): Response<UserResponse> {
+        return RetrofitClient.getApi(context).updateProfile(request, "$jwtToken")
+    }
+
+
+
 }

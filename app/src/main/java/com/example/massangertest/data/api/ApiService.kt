@@ -5,13 +5,17 @@ import com.example.massangertest.data.model.contract.AllContractUser
 import com.example.massangertest.data.model.user.LoginRequest
 import com.example.massangertest.data.model.user.MessageResponse
 import com.example.massangertest.data.model.user.SignupRequest
+import com.example.massangertest.data.model.user.UpdateProfileRequest
+import com.example.massangertest.data.model.user.User
 import com.example.massangertest.data.model.user.UserResponse
 import retrofit2.Call
 import retrofit2.Response
 
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.Header
 import retrofit2.http.POST
+import retrofit2.http.PUT
 
 interface ApiService {
 
@@ -29,10 +33,25 @@ interface ApiService {
     @POST("auth/logout")
     suspend fun logout(): Response<MessageResponse>
 
-    // GET all contacts (requires JWT cookie/session)
-    @GET("contacts")
-    suspend fun getAllContacts(): Response<List<AllContractUser>>
 
+    @PUT("auth/update-profile")
+    suspend fun updateProfile(
+        @Body request: UpdateProfileRequest,
+        @Header("Cookie") cookie: String
+    ): Response<UserResponse>
+
+
+
+    @GET("messages/contacts")
+    fun getAllContacts(
+        @Header("Cookie") cookie: String   // 👈 inject "jwt=token"
+    ): Call<List<User>>
+
+//    @GET("messages/contacts")
+//    fun getAllContacts(): Call<List<User>>
+//
+//    @GET("message/{id}")
+//    fun getMessagesByUserId(@Path("id") userId: String): Call<List<Message>>
 //    @POST("login")
 //    suspend fun login(@Body login: LoginRequest): Response<AuthResponse>
 //

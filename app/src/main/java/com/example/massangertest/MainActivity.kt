@@ -70,19 +70,37 @@ class MainActivity : AppCompatActivity() {
             startActivity(myIntent)
         }
 
+        val prefs = getSharedPreferences("app_prefs", MODE_PRIVATE)
+        val savedUserId = prefs.getString("user_id", null)
 
 
 
         viewModel.signupResult.observe(this) { result ->
-            result.onSuccess {
-                Toast.makeText(this, "Signup successful: ${it.fullName}", Toast.LENGTH_SHORT).show()
-                // Navigate to login or home
+            result.onSuccess { user ->
+                Toast.makeText(this, "Signup successful: ${user.fullName}", Toast.LENGTH_SHORT).show()
+
+                val session = SessionManager(this)
+                session.saveUser(user)
+
+                // Navigate to home
                 startActivity(Intent(this, HomeActivity::class.java))
                 finish()
             }.onFailure {
                 Toast.makeText(this, "Error: ${it.message}", Toast.LENGTH_SHORT).show()
             }
         }
+
+//
+//        viewModel.signupResult.observe(this) { result ->
+//            result.onSuccess {
+//                Toast.makeText(this, "Signup successful: ${it.fullName}", Toast.LENGTH_SHORT).show()
+//                // Navigate to login or home
+//                startActivity(Intent(this, HomeActivity::class.java))
+//                finish()
+//            }.onFailure {
+//                Toast.makeText(this, "Error: ${it.message}", Toast.LENGTH_SHORT).show()
+//            }
+//        }
 
 
 

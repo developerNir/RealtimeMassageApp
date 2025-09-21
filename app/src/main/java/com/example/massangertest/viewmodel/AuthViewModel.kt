@@ -2,13 +2,21 @@ package com.example.massangertest.viewmodel
 
 import android.app.Application
 import android.content.Context
+import android.util.Log
 import androidx.lifecycle.*
 import com.example.massangertest.data.model.user.LoginRequest
 import com.example.massangertest.data.model.user.SignupRequest
+import com.example.massangertest.data.model.user.UpdateProfileRequest
+import com.example.massangertest.data.model.user.User
 import com.example.massangertest.data.model.user.UserResponse
 import com.example.massangertest.data.repository.AuthRepository
 import com.example.massangertest.data.repository.ChatRepository
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class AuthViewModel( private val repo: AuthRepository, private val context: Context) : ViewModel() {
 
@@ -61,6 +69,22 @@ class AuthViewModel( private val repo: AuthRepository, private val context: Cont
             }
         }
     }
+
+
+
+    private val _updateProfileResult = MutableStateFlow<Response<UserResponse>?>(null)
+    val updateProfileResult: StateFlow<Response<UserResponse>?> = _updateProfileResult
+
+    fun updateProfile(jwtToken: String, base64Image: String) {
+        viewModelScope.launch {
+            val response = repo.updateProfile(jwtToken, UpdateProfileRequest(base64Image), context)
+            _updateProfileResult.value = response
+        }
+
+    }
+
+
+
 
 //    Contract =================list get ==================================================================
 

@@ -17,6 +17,7 @@ import com.example.massangertest.R
 import com.example.massangertest.data.api.ApiService
 import com.example.massangertest.data.api.RetrofitClient
 import com.example.massangertest.data.repository.AuthRepository
+import com.example.massangertest.utils.helper.SessionManager
 import com.example.massangertest.viewmodel.AuthViewModel
 import com.example.massangertest.viewmodel.AuthViewModelFactory
 
@@ -84,12 +85,9 @@ class LoginActivity : AppCompatActivity() {
                 Toast.makeText(this, "Welcome ${user.fullName}", Toast.LENGTH_SHORT).show()
 
                 // ✅ Save user session
-                prefs.edit()
-                    .putString("user_id", user._id)
-                    .putString("fullName", user.fullName)
-                    .putString("email", user.email)
-                    .putString("profilePic", user.profilePic ?: "")
-                    .apply()
+
+                val session = SessionManager(this)
+                session.saveUser(user)
 
                 // ✅ Redirect to Home
                 startActivity(Intent(this, HomeActivity::class.java))

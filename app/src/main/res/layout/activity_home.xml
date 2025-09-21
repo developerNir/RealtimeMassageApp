@@ -36,23 +36,33 @@
         </com.google.android.material.appbar.AppBarLayout>
 
         <!-- Active Users Row -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerActiveUsers"
-            android:layout_width="match_parent"
-            android:layout_height="90dp"
-            android:padding="8dp"
-            android:contentDescription="@string/app_name"
-            android:orientation="horizontal"
-            android:overScrollMode="never" />
+<!--        <androidx.recyclerview.widget.RecyclerView-->
+<!--            android:id="@+id/recyclerActiveUsers"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="90dp"-->
+<!--            android:padding="8dp"-->
+<!--            android:contentDescription="@string/app_name"-->
+<!--            android:orientation="horizontal"-->
+<!--            android:overScrollMode="never" />-->
 
         <!-- All Users List -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerAllUsers"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/app_name"
-            android:padding="8dp"
-            android:clipToPadding="false" />
+<!--        <androidx.recyclerview.widget.RecyclerView-->
+<!--            android:id="@+id/recyclerAllUsers"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="match_parent"-->
+<!--            android:contentDescription="@string/app_name"-->
+<!--            android:padding="8dp"-->
+<!--            android:clipToPadding="false" />-->
+
+        <TextView
+            android:id="@+id/desplayText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="20dp"
+            android:text="null"
+            android:layout_marginTop="100dp"
+            android:textSize="20sp"
+            />
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
