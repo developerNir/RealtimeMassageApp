@@ -24,9 +24,9 @@ class AuthRepository {
     }
 
 
-    suspend fun updateProfile(jwtToken: String, request: UpdateProfileRequest, context: Context): Response<UserResponse> {
-        return RetrofitClient.getApi(context).updateProfile(request, "$jwtToken")
-    }
+//    suspend fun updateProfile(jwtToken: String, request: UpdateProfileRequest, context: Context): Response<UserResponse> {
+//        return RetrofitClient.getApi(context).updateProfile(request, "$jwtToken")
+//    }
 
 
 

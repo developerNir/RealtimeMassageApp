@@ -72,16 +72,17 @@ class AuthViewModel( private val repo: AuthRepository, private val context: Cont
 
 
 
-    private val _updateProfileResult = MutableStateFlow<Response<UserResponse>?>(null)
-    val updateProfileResult: StateFlow<Response<UserResponse>?> = _updateProfileResult
+//    private val _updateProfileResult = MutableStateFlow<Response<UserResponse>?>(null)
+//    val updateProfileResult: StateFlow<Response<UserResponse>?> = _updateProfileResult
+//
+//    fun updateProfile(jwtToken: String, base64Image: String) {
+//        viewModelScope.launch {
+//            val response = repo.updateProfile(jwtToken, UpdateProfileRequest(base64Image), context)
+//            _updateProfileResult.value = response
+//        }
+//
+//    }
 
-    fun updateProfile(jwtToken: String, base64Image: String) {
-        viewModelScope.launch {
-            val response = repo.updateProfile(jwtToken, UpdateProfileRequest(base64Image), context)
-            _updateProfileResult.value = response
-        }
-
-    }
 
 
 

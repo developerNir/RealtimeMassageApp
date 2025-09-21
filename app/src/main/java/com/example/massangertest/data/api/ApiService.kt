@@ -35,10 +35,10 @@ interface ApiService {
 
 
     @PUT("auth/update-profile")
-    suspend fun updateProfile(
-        @Body request: UpdateProfileRequest,
-        @Header("Cookie") cookie: String
-    ): Response<UserResponse>
+    fun updateProfile(
+        @Header("Cookie") cookie: String,
+        @Body body: Map<String, String>
+    ): Call<MessageResponse>
 
 
 

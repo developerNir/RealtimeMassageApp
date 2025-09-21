@@ -1,8 +1,6 @@
 package com.example.massangertest.viewmodel
 import androidx.lifecycle.*
-import com.example.massangertest.data.model.contract.AllContractUser
 import com.example.massangertest.data.repository.ChatRepository
-import kotlinx.coroutines.launch
 //
 //class ChatViewModel (private val repository: ChatRepository) : ViewModel(){
 //
@@ -36,13 +34,13 @@ import kotlinx.coroutines.launch
 //}
 
 
-
-import android.content.Context
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.example.massangertest.data.model.user.MessageResponse
 import com.example.massangertest.data.model.user.User
+import com.example.massangertest.data.model.user.UserResponse
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -70,6 +68,31 @@ class ChatViewModel(private val repository: ChatRepository) : ViewModel() {
         })
     }
 
+//
+//    private val _user = MutableLiveData<MessageResponse>()
+//    val user: LiveData<MessageResponse> = _user
+
+    fun updateProfile(jwtToken: String, profilePicBase64: String) {
+        repository.updateProfile(jwtToken, profilePicBase64)
+            .enqueue(object : Callback<MessageResponse> {
+                override fun onResponse(
+                    call: Call<MessageResponse>,
+                    response: Response<MessageResponse>
+                ) {
+                    if (response.isSuccessful) {
+//                        _user.value = response.body()
+                        Log.e("UpdateProfile", "Success: ${response}")
+                    } else {
+                        Log.e("UpdateProfile", "Error: ${response.errorBody()?.string()}")
+                    }
+                }
+
+                override fun onFailure(call: Call<MessageResponse>, t: Throwable) {
+                    Log.e("UpdateProfile", "Failure: ${t.message}")
+                }
+            })
+    }
+
 //    fun fetchMessages(userId: String) {
 //        repository.getMessagesByUserId(userId).enqueue(object : Callback<List<Message>> {
 //            override fun onResponse(call: Call<List<Message>>, response: Response<List<Message>>) {
@@ -81,3 +104,7 @@ class ChatViewModel(private val repository: ChatRepository) : ViewModel() {
 //        })
 //    }
 }
+
+
+
+

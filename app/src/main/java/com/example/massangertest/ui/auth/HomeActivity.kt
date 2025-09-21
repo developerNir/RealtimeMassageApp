@@ -1,8 +1,10 @@
 package com.example.massangertest.ui.auth
 
+import android.R.attr.bitmap
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
 import android.provider.MediaStore
@@ -40,6 +42,7 @@ import com.google.android.material.navigation.NavigationView
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import java.io.ByteArrayOutputStream
 
 class HomeActivity : AppCompatActivity() {
 
@@ -152,32 +155,44 @@ class HomeActivity : AppCompatActivity() {
         }
 
         // ✅ Observe profile update
-        lifecycleScope.launchWhenStarted {
-            viewModel.updateProfileResult.collect { response ->
-                response?.let {
-                    if (it.isSuccessful) {
-                        val updatedUser = it.body()
-                        Toast.makeText(this@HomeActivity, "Profile updated!", Toast.LENGTH_SHORT).show()
+//        lifecycleScope.launchWhenStarted {
+//            viewModel.updateProfileResult.collect { response ->
+//                response?.let {
+//                    if (it.isSuccessful) {
+//                        val updatedUser = it.body()
+//                        Toast.makeText(this@HomeActivity, "Profile updated!", Toast.LENGTH_SHORT).show()
+//
+//                        // Update header
+//                        Glide.with(this@HomeActivity)
+//                            .load(updatedUser?.profilePic)
+//                            .circleCrop()
+//                            .into(headerImage)
+//
+//                        // Save updated info to prefs
+//                        updatedUser?.let { user ->
+//                            session.saveUser(user)
+//                        }
+//                    } else {
+//                        Toast.makeText(this@HomeActivity, "Update failed: ${it.message()}", Toast.LENGTH_SHORT).show()
+//                    }
+//                }
+//            }
+//        }
 
-                        // Update header
-                        Glide.with(this@HomeActivity)
-                            .load(updatedUser?.profilePic)
-                            .circleCrop()
-                            .into(headerImage)
-
-                        // Save updated info to prefs
-                        updatedUser?.let { user ->
-                            session.saveUser(user)
-                        }
-                    } else {
-                        Toast.makeText(this@HomeActivity, "Update failed: ${it.message()}", Toast.LENGTH_SHORT).show()
-                    }
-                }
-            }
-        }
 
 
 
+
+
+
+//        val base64Image = "data:image/png;base64,iVBORw0K..." // convert selected image to Base64
+//
+//        viewModel.updateProfile(jwtToken, base64Image)
+//
+//        viewModel.user.observe(this) { updatedUser ->
+//            Log.d("UpdateProfile", "Profile updated: ${updatedUser.profilePic}")
+//        }
+//
 
 
 
@@ -282,11 +297,17 @@ class HomeActivity : AppCompatActivity() {
 
         if (requestCode == PICK_IMAGE_REQUEST && resultCode == RESULT_OK && data != null) {
             val imageUri = data.data ?: return
-            val inputStream = contentResolver.openInputStream(imageUri)
-            val bytes = inputStream?.readBytes()
+            val bitmap = MediaStore.Images.Media.getBitmap(contentResolver, imageUri)
+
+            // Compress image to reduce size
+            val baos = ByteArrayOutputStream()
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 50, baos)  // 50% quality
+            val bytes = baos.toByteArray()
+
             val base64Image = Base64.encodeToString(bytes, Base64.NO_WRAP)
 
-            viewModel.updateProfile(jwtToken,base64Image)
+
+            viewModelChat.updateProfile(jwtToken,base64Image)
         }
     }
 
