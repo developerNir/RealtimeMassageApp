@@ -108,6 +108,41 @@ class ChatViewModel(private val repository: ChatRepository) : ViewModel() {
 
 
 
+    // all chat list ================================== user get ====================================
+
+    // Contacts list
+    private val _chatList = MutableLiveData<List<User>>()
+    val chatList: LiveData<List<User>> get() = _chatList
+
+
+    fun fetchAllChatList(jwtToken: String) {
+        _isLoading.value = true
+        _error.value = null
+
+        repository.getAllChat(jwtToken).enqueue(object : Callback<List<User>> {
+            override fun onResponse(call: Call<List<User>>, response: Response<List<User>>) {
+                _isLoading.value = false
+                if (response.isSuccessful) {
+                    _chatList.value = response.body() ?: emptyList()
+                    Log.d("ContactsVM", "✅ Chat: ${response.body()}")
+                } else {
+                    _error.value = response.errorBody()?.string()
+                    Log.e("ContactsVM", "❌ Error body: ${response.errorBody()?.string()}")
+                }
+            }
+
+            override fun onFailure(call: Call<List<User>>, t: Throwable) {
+                _isLoading.value = false
+                _error.value = t.message
+                Log.e("ContactsVM", "❌ Failed: ${t.message}")
+            }
+        })
+    }
+
+
+
+
+
 
 
 //

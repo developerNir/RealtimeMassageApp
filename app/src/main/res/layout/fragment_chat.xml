@@ -5,10 +5,41 @@
     android:layout_height="match_parent"
     tools:context=".ui.fragment.ChatFragment">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:orientation="vertical"
+        android:padding="14dp"
+
+        >
+        <!-- TODO: Update blank fragment layout -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="All Chat"
+            android:textSize="35sp"
+            android:textStyle="bold"
+            android:textColor="@color/purple_500"/>
+
+
+
+        <!-- All Users List -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerAllChat"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/app_name"
+            android:padding="8dp"
+            android:clipToPadding="false" />
+
+        <ProgressBar
+            android:id="@+id/progressBarChat"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_centerInParent="true"
+            android:visibility="gone" />
+
+    </LinearLayout>
 
 </FrameLayout>

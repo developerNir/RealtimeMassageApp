@@ -47,6 +47,13 @@ interface ApiService {
         @Header("Cookie") cookie: String   // 👈 inject "jwt=token"
     ): Call<List<User>>
 
+
+
+
+    @GET("messages/chats")
+    fun getAllChat(
+        @Header("Cookie") cookie: String   // 👈 inject "jwt=token"
+    ): Call<List<User>>
 //    @GET("messages/contacts")
 //    fun getAllContacts(): Call<List<User>>
 //

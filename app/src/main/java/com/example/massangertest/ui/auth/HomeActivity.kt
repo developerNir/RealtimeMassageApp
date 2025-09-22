@@ -62,14 +62,14 @@ class HomeActivity : AppCompatActivity() {
 
     var jwtToken = ""
 
-    private val viewModelChat: ChatViewModel by viewModels {
-        val repo = ChatRepository(this)
-        object : androidx.lifecycle.ViewModelProvider.Factory {
-            override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T {
-                return ChatViewModel(repo) as T
-            }
-        }
-    }
+//    private val viewModelChat: ChatViewModel by viewModels {
+//        val repo = ChatRepository(this)
+//        object : androidx.lifecycle.ViewModelProvider.Factory {
+//            override fun <T : androidx.lifecycle.ViewModel> create(modelClass: Class<T>): T {
+//                return ChatViewModel(repo) as T
+//            }
+//        }
+//    }
 
 
 
@@ -279,19 +279,19 @@ private lateinit var recyclerView: RecyclerView
 
 
 
-        if (displayCookies != null) {
-            viewModelChat.fetchContacts(jwtToken)
-        } else {
-            Log.e("HomeActivity", "❌ No JWT token found")
-        }
-
-        // Observe contacts
-        viewModelChat.contacts.observe(this, Observer { contacts ->
-            Log.d("HomeActivity", "✅ Contacts list: $contacts")
-
-            // TODO: update RecyclerView or TextView with contacts
-            adapter.updateData(contacts) // update RecyclerView
-        })
+//        if (displayCookies != null) {
+//            viewModelChat.fetchContacts(jwtToken)
+//        } else {
+//            Log.e("HomeActivity", "❌ No JWT token found")
+//        }
+//
+//        // Observe contacts
+//        viewModelChat.contacts.observe(this, Observer { contacts ->
+//            Log.d("HomeActivity", "✅ Contacts list: $contacts")
+//
+//            // TODO: update RecyclerView or TextView with contacts
+//            adapter.updateData(contacts) // update RecyclerView
+//        })
 
 
 
@@ -347,7 +347,7 @@ private lateinit var recyclerView: RecyclerView
             val base64Image = Base64.encodeToString(bytes, Base64.NO_WRAP)
 
 
-            viewModelChat.updateProfile(jwtToken,base64Image)
+//            viewModelChat.updateProfile(jwtToken,base64Image)
         }
     }
 

@@ -17,12 +17,19 @@ class ChatRepository(private val context: Context) {
         return api.getAllContacts("$jwtToken")
     }
 
+    fun getAllChat(jwtToken: String): Call<List<User>> {
+        // Must pass as: "jwt=yourToken"
+        return api.getAllChat("$jwtToken")
+    }
 
     fun updateProfile(jwtToken: String, profilePicBase64: String): Call<MessageResponse> {
 //        return api.updateProfile(request, "$jwtToken")
         val body = mapOf("profilePic" to profilePicBase64)
         return api.updateProfile(jwtToken, body)   // send as cookie header
     }
+
+
+
 
 //    fun updateProfile(token: String, profilePicBase64: String): Call<MessageResponse> {
 //

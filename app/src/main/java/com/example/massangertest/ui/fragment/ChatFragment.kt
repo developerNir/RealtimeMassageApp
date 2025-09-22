@@ -1,22 +1,95 @@
 package com.example.massangertest.ui.fragment
 
+import android.annotation.SuppressLint
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ProgressBar
+import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.massangertest.R
+import com.example.massangertest.data.repository.ChatRepository
+import com.example.massangertest.utils.adapter.ContactsAdapter
+import com.example.massangertest.utils.cookies.CookieManager
+import com.example.massangertest.viewmodel.ChatViewModel
 
 
 class ChatFragment : Fragment() {
 
 
+
+    private lateinit var recyclerView: RecyclerView
+    private lateinit var adapter: ContactsAdapter
+    private lateinit var progressBar: ProgressBar
+    private lateinit var viewModelChat: ChatViewModel
+    private var jwtToken: String = ""
+
+
+
+
+    @SuppressLint("MissingInflatedId")
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_chat, container, false)
+        var view = inflater.inflate(R.layout.fragment_chat, container, false)
+
+
+
+        recyclerView = view.findViewById(R.id.recyclerAllChat)
+        progressBar = view.findViewById(R.id.progressBarChat)
+        adapter = ContactsAdapter(emptyList())
+        recyclerView.layoutManager = LinearLayoutManager(requireContext())
+        recyclerView.adapter = adapter
+
+        return view
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        // ✅ Initialize ViewModel AFTER fragment is attached
+        val repo = ChatRepository(requireContext())
+        viewModelChat = ViewModelProvider(this, object : ViewModelProvider.Factory {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                return ChatViewModel(repo) as T
+            }
+        })[ChatViewModel::class.java]
+
+        // Get JWT token safely
+        jwtToken = CookieManager.getCookies(requireContext()).toString()
+        Log.d("ContractFragment", "JWT Token: $jwtToken")
+
+        if (jwtToken.isNotEmpty()) {
+            viewModelChat.fetchAllChatList(jwtToken)
+        } else {
+            Log.e("ContractFragment", "❌ No JWT token found")
+        }
+
+        // Observe contacts
+        viewModelChat.chatList.observe(viewLifecycleOwner, Observer {  chatList ->
+            if (chatList != null) {
+                adapter.updateData(chatList)
+            }
+        })
+
+        // Observe loading state
+        viewModelChat.isLoading.observe(viewLifecycleOwner, Observer { isLoading ->
+            progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
+        })
+
+        // Observe errors
+        viewModelChat.error.observe(viewLifecycleOwner, Observer { error ->
+            error?.let {
+                Log.e("ContractFragment", "Error fetching contacts: $it")
+            }
+        })
+    }
 }
