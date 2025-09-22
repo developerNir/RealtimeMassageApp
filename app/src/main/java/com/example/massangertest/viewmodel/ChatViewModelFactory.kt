@@ -6,10 +6,12 @@ import com.example.massangertest.data.repository.ChatRepository
 import android.content.Context
 
 
-class ChatViewModelFactory(private val context: Context) : ViewModelProvider.Factory {
+class ChatViewModelFactory(private val repo: ChatRepository) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        val repo = ChatRepository(context)
-        return ChatViewModel(repo) as T
+        if (modelClass.isAssignableFrom(ChatViewModel::class.java)) {
+            @Suppress("UNCHECKED_CAST")
+            return ChatViewModel(repo) as T
+        }
+        throw IllegalArgumentException("Unknown ViewModel class")
     }
 }
-

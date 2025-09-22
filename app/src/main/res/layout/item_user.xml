@@ -4,6 +4,8 @@
         android:layout_height="70dp"
         android:orientation="horizontal"
         android:gravity="center_vertical"
+    android:background="@color/gray_555"
+    android:layout_margin="5dp"
         android:padding="8dp">
 
         <ImageView

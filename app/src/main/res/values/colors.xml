@@ -3,4 +3,7 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="purple_500">#5E35B1</color>
+    <color name="gray_555">#9AD8D8DD</color>
+    <color name="blue">#3949AB</color>
+
 </resources>

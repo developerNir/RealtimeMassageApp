@@ -20,9 +20,12 @@ import androidx.core.view.GravityCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.drawerlayout.widget.DrawerLayout
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.massangertest.R
 import com.example.massangertest.data.api.ApiService
@@ -31,6 +34,9 @@ import com.example.massangertest.data.model.user.UpdateProfileRequest
 import com.example.massangertest.data.model.user.UserResponse
 import com.example.massangertest.data.repository.AuthRepository
 import com.example.massangertest.data.repository.ChatRepository
+import com.example.massangertest.ui.fragment.ChatFragment
+import com.example.massangertest.ui.fragment.Contract
+import com.example.massangertest.utils.adapter.ContactsAdapter
 import com.example.massangertest.utils.cookies.CookieManager
 import com.example.massangertest.utils.helper.SessionManager
 import com.example.massangertest.viewmodel.AuthViewModel
@@ -65,6 +71,11 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 
+
+
+    //    show Contract on recycler view ===================================
+private lateinit var recyclerView: RecyclerView
+    private lateinit var adapter: ContactsAdapter
 
     @SuppressLint("MissingInflatedId")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -203,12 +214,22 @@ class HomeActivity : AppCompatActivity() {
         }
 
 
+        replaceFragment(ChatFragment(), R.id.frameLayoutReplce)
+
         // Handle drawer item clicks=============================================================================
         navigationView.setNavigationItemSelectedListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.nav_profile -> {
                     Toast.makeText(this, "Profile clicked", Toast.LENGTH_SHORT).show()
-                }
+                }R.id.nav_chat->{
+                // Example: replace current fragment with ChatFragment
+                replaceFragment(ChatFragment(), R.id.frameLayoutReplce)
+
+            }R.id.nav_contract->{
+                // Example: replace current fragment with ChatFragment
+                replaceFragment(Contract(), R.id.frameLayoutReplce)
+
+            }
                 R.id.nav_logout -> {
                     logoutUser()
                     startActivity(Intent(this, LoginActivity::class.java))
@@ -240,6 +261,23 @@ class HomeActivity : AppCompatActivity() {
 
         // Load jwt token from SharedPreferences (saved after login)
 
+        recyclerView = findViewById(R.id.recyclerAllUsers)
+        adapter = ContactsAdapter(emptyList())
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        recyclerView.adapter = adapter
+
+        // Observe LiveData
+//        viewModelChat.contacts.observe(this, Observer { contacts ->
+//            Log.d("HomeActivity", "✅ Contacts list: $contacts")
+//
+//        })
+//
+
+
+
+
+
+
 
         if (displayCookies != null) {
             viewModelChat.fetchContacts(jwtToken)
@@ -250,7 +288,9 @@ class HomeActivity : AppCompatActivity() {
         // Observe contacts
         viewModelChat.contacts.observe(this, Observer { contacts ->
             Log.d("HomeActivity", "✅ Contacts list: $contacts")
+
             // TODO: update RecyclerView or TextView with contacts
+            adapter.updateData(contacts) // update RecyclerView
         })
 
 
@@ -310,5 +350,23 @@ class HomeActivity : AppCompatActivity() {
             viewModelChat.updateProfile(jwtToken,base64Image)
         }
     }
+
+
+    fun AppCompatActivity.replaceFragment(
+        fragment: Fragment,
+        containerId: Int,
+        addToBackStack: Boolean = true
+    ) {
+        val transaction = supportFragmentManager.beginTransaction()
+        transaction.replace(containerId, fragment)
+        if (addToBackStack) {
+            transaction.addToBackStack(fragment::class.java.simpleName)
+        }
+        transaction.commit()
+    }
+
+
+
+
 
 }

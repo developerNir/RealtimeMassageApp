@@ -3,6 +3,8 @@
 
 
         <item android:id="@+id/nav_profile" android:title="Profile" android:icon="@drawable/ic_persion"/>
+        <item android:id="@+id/nav_chat" android:title="Chat" android:icon="@drawable/ic_chat"/>
+        <item android:id="@+id/nav_contract" android:title="Contact" android:icon="@drawable/ic_contacts"/>
         <item android:id="@+id/nav_settings" android:title="Settings" android:icon="@drawable/ic_settings"/>
         <item android:id="@+id/nav_logout" android:title="Logout" android:icon="@drawable/ic_logout"/>
         <item android:id="@+id/nav_Delete" android:title="Delete Account" android:icon="@drawable/ic_delete"/>

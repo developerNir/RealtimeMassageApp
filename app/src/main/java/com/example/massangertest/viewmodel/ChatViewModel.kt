@@ -48,25 +48,67 @@ import retrofit2.Response
 class ChatViewModel(private val repository: ChatRepository) : ViewModel() {
 
 
+//    private val _contacts = MutableLiveData<List<User>>()
+//    val contacts: LiveData<List<User>> get() = _contacts
+//
+//    fun fetchContacts(jwtToken: String) {
+//        repository.getAllContacts(jwtToken).enqueue(object : Callback<List<User>> {
+//            override fun onResponse(call: Call<List<User>>, response: Response<List<User>>) {
+//                if (response.isSuccessful) {
+//                    _contacts.value = response.body()
+//                    Log.d("ContactsVM", "✅ Contacts: ${response.body()}")
+//                } else {
+//                    Log.e("ContactsVM", "❌ Error body: ${response.errorBody()?.string()}")
+//                }
+//            }
+//
+//            override fun onFailure(call: Call<List<User>>, t: Throwable) {
+//                Log.e("ContactsVM", "❌ Failed: ${t.message}")
+//            }
+//        })
+//    }
+
+
+
+    // Contacts list
     private val _contacts = MutableLiveData<List<User>>()
     val contacts: LiveData<List<User>> get() = _contacts
 
+    // Loading state
+    private val _isLoading = MutableLiveData<Boolean>()
+    val isLoading: LiveData<Boolean> get() = _isLoading
+
+    // Error message
+    private val _error = MutableLiveData<String?>()
+    val error: LiveData<String?> get() = _error
+
     fun fetchContacts(jwtToken: String) {
+        _isLoading.value = true
+        _error.value = null
+
         repository.getAllContacts(jwtToken).enqueue(object : Callback<List<User>> {
             override fun onResponse(call: Call<List<User>>, response: Response<List<User>>) {
+                _isLoading.value = false
                 if (response.isSuccessful) {
-                    _contacts.value = response.body()
+                    _contacts.value = response.body() ?: emptyList()
                     Log.d("ContactsVM", "✅ Contacts: ${response.body()}")
                 } else {
+                    _error.value = response.errorBody()?.string()
                     Log.e("ContactsVM", "❌ Error body: ${response.errorBody()?.string()}")
                 }
             }
 
             override fun onFailure(call: Call<List<User>>, t: Throwable) {
+                _isLoading.value = false
+                _error.value = t.message
                 Log.e("ContactsVM", "❌ Failed: ${t.message}")
             }
         })
     }
+
+
+
+
 
 //
 //    private val _user = MutableLiveData<MessageResponse>()
