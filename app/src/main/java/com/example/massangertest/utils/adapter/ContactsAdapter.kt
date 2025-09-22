@@ -53,6 +53,10 @@ class ContactsAdapter(
             val context = holder.itemView.context
             val intent = Intent(context, MassageActivity::class.java)
 
+            intent.putExtra("userId", user._id) // or user.fullName, etc.
+            intent.putExtra("userName", user.fullName)
+            intent.putExtra("userImage", user.profilePic)
+
 
             context.startActivity(intent)
         }
