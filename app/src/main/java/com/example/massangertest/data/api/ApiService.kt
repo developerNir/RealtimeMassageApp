@@ -2,6 +2,7 @@ package com.example.massangertest.data.api
 
 
 import com.example.massangertest.data.model.contract.AllContractUser
+import com.example.massangertest.data.model.massage.MessageRequest
 import com.example.massangertest.data.model.user.LoginRequest
 import com.example.massangertest.data.model.user.MessageResponse
 import com.example.massangertest.data.model.user.SignupRequest
@@ -16,6 +17,7 @@ import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
 import retrofit2.http.PUT
+import retrofit2.http.Path
 
 interface ApiService {
 
@@ -54,6 +56,16 @@ interface ApiService {
     fun getAllChat(
         @Header("Cookie") cookie: String   // 👈 inject "jwt=token"
     ): Call<List<User>>
+
+
+    @POST("messages/send/{id}")
+    suspend fun sendMessage(
+        @Path("id") receiverId: String,
+        @Body body: MessageRequest
+    ): MessageResponse
+
+
+// api/messages/send/:id
 //    @GET("messages/contacts")
 //    fun getAllContacts(): Call<List<User>>
 //

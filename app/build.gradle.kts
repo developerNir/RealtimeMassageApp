@@ -85,10 +85,20 @@ dependencies {
     implementation("com.google.dagger:hilt-android:2.48")
 //    kapt("com.google.dagger:hilt-compiler:2.48")
 
+
+    // OkHttp for cookies (JWT auth)
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
     // Firebase Cloud Messaging (FCM)
 //    implementation(platform("com.google.firebase:firebase-bom:32.7.0"))
 //    implementation("com.google.firebase:firebase-messaging-ktx")
 
+    // Retrofit
 
+
+    // Socket.IO client
+    implementation("io.socket:socket.io-client:2.1.0") {
+        exclude(group = "org.json", module = "json")
+    }
 
 }
